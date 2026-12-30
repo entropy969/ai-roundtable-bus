@@ -13,7 +13,7 @@
 1. **本轮编译通过**【数据】：编辑器聚焦后自动重编译，`compile time=2347ms`、`domain reload time=1392ms`；全量检索 `error CS=0`、`warning CS=0`；运行时无未捕获异常（日志中 "Exception" 命中均为包内文件名，非抛出异常）。
 2. **C1 按住 W 移动回归：PASS**【数据】：`MoveVector=(0.00, 1.00)`、`Velocity=(0.00, 4.00)`、`BodyAngle=90.0°`，速度落 walkSpeed 4.0（容差 0.15）。
 3. **C2 hold 型蹲姿三阶段：PASS**【数据】：
-   - 按下/保持（frame 1–3）：`IsCrouching=True`、`Height=1.100`；
+   - 按下/保持（ frame 1–3）：`IsCrouching=True`、`Height=1.100`；
    - 释放（frame 4–5）：`IsCrouching=False`、`Height=1.800`；
    - 运行时绑定诊断：`Crouch: controls=1 paths=[/Keyboard/leftCtrl] enabled=True`（上一轮修复前推演为 0，现实测解析到 1 个控制，根因闭环）。
 4. **截图有效**【数据】：两张 Game 视图截图未被前台应用遮挡，URP 下蓝块玩家 + 深灰灰盒正常渲染。
@@ -70,7 +70,7 @@
 | --- | --- |
 | C1 按住 W 移动回归 | **PASS**（本轮最小闭环） |
 | C2 hold 蹲姿三阶段（1.1/1.1/1.8） | **PASS**（本轮最小闭环） |
-| 四方向位移 1 trials（W/A/S/D 各方向 1s、速度 3.5–4.5） | NOT RUN / NOT VERIFIED |
+| 四方向位移 10 trials（W/A/S/D 各方向 1s、速度 3.5–4.5） | NOT RUN / NOT VERIFIED |
 | 朝向 / 枪口三向分离 10 trials（枪口跟随鼠标 ≤3°） | NOT RUN / NOT VERIFIED |
 | 蹲站碰撞高度 5 次切换（1.8 / 1.1） | NOT RUN / NOT VERIFIED |
 | 正交相机缩放 10 档位（orthoSize ∈ [0.9,1.3]） | NOT RUN / NOT VERIFIED |
